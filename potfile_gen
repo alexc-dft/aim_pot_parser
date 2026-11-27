@@ -31,10 +31,10 @@ The output pot_file is written to the current working directory
 [options]
 -h, --help: display help dialogue
 -v, --verbose: turn on verbose output mode, this prints useful status info to screen
--q, --quiet: silence all all non-error messages
+-q, --quiet: silence all non-error messages
 -d, --debug: turn on debug mode (for developers only)
 -aif, --advanced-input-file: use the advanced grid vectors input file format (origin, repeats & grid vectors) rather than the current one
-                        (number of points along vector & (supercell) real space lattice vectors) (see end of README for details)
+                        (number of points along vector & real space supercell lattice vectors) (see end of README for details)
 
 grid_vectors_input_file
 Specifies the vectors & the number of their repeats defining the grid of sampling points placed on the corner of each voxel of the parallelepiped plotting volume,
@@ -137,8 +137,8 @@ import numpy as np
 import common_io as cio
 
 # Module development info
-VERSION_NUMBER = "1.1.1"                                            #pylint: disable=duplicate-code
-VERSION_DATE = "20/06/2026"                                         #pylint: disable=duplicate-code
+VERSION_NUMBER = "1.1.2"                                            #pylint: disable=duplicate-code
+VERSION_DATE = "27/11/2026"                                         #pylint: disable=duplicate-code
 AUTHORS = "Alex Christison"                                         #pylint: disable=duplicate-code
 COPYRIGHT = "Copyright (c) A Christison 2026 All Rights Reserved"   #pylint: disable=duplicate-code
 
@@ -184,12 +184,12 @@ def read_commmand_line() -> Optional[IO[str]]:
                         default = False,                                                                                #pylint: disable=duplicate-code
                         help = "turn on debug mode (for developers only)")                                              #pylint: disable=duplicate-code
 
-    parser.add_argument("-aif", "--advanced-input-file",                                                                   #pylint: disable=duplicate-code
+    parser.add_argument("-aif", "--advanced-input-file",                                                                #pylint: disable=duplicate-code
                         action = "store_true",                                                                          #pylint: disable=duplicate-code
                         default = False,                                                                                #pylint: disable=duplicate-code
                         dest = "advanced_input_file",
                         help = "use the advanced grid vectors input file format (origin, repeats & grid vectors) \
-                                rather than the current one (number of points along vector & (supercell) real space lattice vectors)")   #pylint: disable=duplicate-code
+                                rather than the current one (number of points along vector & real space supercell lattice vectors)")   #pylint: disable=duplicate-code
 
     parser.add_argument("grid_vectors_input_file",
                         nargs = 1,

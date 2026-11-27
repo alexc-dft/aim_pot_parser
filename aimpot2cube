@@ -38,12 +38,12 @@ https://paulbourke.net/dataformats/cube/
 -q, --quiet: silence all all non-error messages
 -d,  --debug: turn on debug mode (for developers only)
 -aif, --advanced-input-file: use the advanced grid vectors input file format (origin, repeats & grid vectors) rather than the current one
-                          (number of points along vector & (supercell) real space lattice vectors) (see end of README for details)
+                          (number of points along vector & real space supercell lattice vectors) (see end of README for details)
 -pci, --print-convergence-info: prints a volume averaged (V_unit/bohr^3) value and maximum variation of the electrostatic potential, useful for convergence testing
                         sampling grid densities (of grids with constant volume) for the potfile_gen input file
--Ha, --Hartree: output potential in Hartrees (default is Rydbergs if none provided)
--eV, --electron-volt: output potential in electron volts (default is Rydbergs if none provided)
--Ry, --Rydberg: output potential in Rydbergs (default is Rydbergs if none provided)
+-Ha, --Hartree: output potential in Hartrees (default: Rydbergs)
+-eV, --electron-volt: output potential in electron volts (default: Rydbergs)
+-Ry, --Rydberg: output potential in Rydbergs (default: Rydbergs)
 
 AIMPRO_output
 The AIMRPO standard output file from a potential job, this can also be a filepath and/or compressed .bz2 archive to/of the file
@@ -77,8 +77,8 @@ from aim_utils import const as c
 import common_io as cio
 
 # Module development info
-VERSION_NUMBER = "1.5"                                            #pylint: disable=duplicate-code
-VERSION_DATE = "20/06/2026"                                         #pylint: disable=duplicate-code
+VERSION_NUMBER = "1.5.1"                                            #pylint: disable=duplicate-code
+VERSION_DATE = "27/11/2026"                                         #pylint: disable=duplicate-code
 AUTHORS = "Alex Christison, fixes by James Ramsey"                  #pylint: disable=duplicate-code
 COPYRIGHT = "Copyright (c) A Christison 2026 All Rights Reserved"   #pylint: disable=duplicate-code
 
@@ -124,19 +124,19 @@ def read_commmand_line() -> tuple[IO[str], Optional[IO[str]]]:
     verbosity_group.add_argument("-q", "--quiet",                                                                       #pylint: disable=duplicate-code
                         action = "store_true",                                                                          #pylint: disable=duplicate-code
                         default = False,                                                                                #pylint: disable=duplicate-code
-                        help = "silence all all non-error messages")                                                    #pylint: disable=duplicate-code
+                        help = "silence all non-error messages")                                                        #pylint: disable=duplicate-code
 
     parser.add_argument("-d", "--debug",                                                                                #pylint: disable=duplicate-code
                         action = "store_true",                                                                          #pylint: disable=duplicate-code
                         default = False,                                                                                #pylint: disable=duplicate-code
-                        help = "turn on debug mode (for developers only)")                                             #pylint: disable=duplicate-code
+                        help = "turn on debug mode (for developers only)")                                              #pylint: disable=duplicate-code
 
-    parser.add_argument("-aif", "--advanced-input-file",                                                                   #pylint: disable=duplicate-code
+    parser.add_argument("-aif", "--advanced-input-file",                                                                #pylint: disable=duplicate-code
                         action = "store_true",                                                                          #pylint: disable=duplicate-code
                         default = False,                                                                                #pylint: disable=duplicate-code
                         dest = "advanced_input_file",
                         help = "use the advanced grid vectors input file format (origin, repeats & grid vectors) \
-                                rather than the current one (number of points along vector & (supercell) real space lattice vectors)")   #pylint: disable=duplicate-code
+                                rather than the current one (number of points along vector & real space supercell lattice vectors)")   #pylint: disable=duplicate-code
 
     parser.add_argument("-pci", "--print-convergence-info",
                         action = "store_true",
@@ -150,18 +150,18 @@ def read_commmand_line() -> tuple[IO[str], Optional[IO[str]]]:
     units_group.add_argument("-Ha", "--Hartree",
                         action = "store_true",
                         default = False,
-                        help = "output potential in Hartrees (default is Rydbergs if none provided)")
+                        help = "output potential in Hartrees (default: Rydbergs)")
 
     units_group.add_argument("-eV", "--electron-volt",
                         action = "store_true",
                         dest = "electron_volt",
                         default = False,
-                        help = "output potential in electron volts (default is Rydbergs if none provided)")
+                        help = "output potential in electron volts (default: Rydbergs)")
 
     units_group.add_argument("-Ry", "--Rydberg",
                         action = "store_true",
                         default = False,
-                        help = "output potential in Rydbergs (default is Rydbergs if none provided)")
+                        help = "output potential in Rydbergs (default: Rydbergs)")
 
     parser.add_argument("aimpro_output_file",
                         nargs = 1,

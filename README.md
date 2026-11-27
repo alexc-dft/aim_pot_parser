@@ -19,8 +19,8 @@ All python code should be run through Pylint: https://pylint.readthedocs.io/en/s
 The `aimpot2cube` and `potfile_gen` scripts can be made executable in all locations in file system via `chmod u+x` and adding to PATH.
 
 ## Version info
-Version: 1.4
-Version date: 14/04/26
+Version: 1.4.1
+Version date: 27/11/26
 
 ## Requirements
 Python version: python 3.11  
@@ -75,7 +75,7 @@ The output pot_file is written to the current working directory
 `-q, --quiet` : silence all all non-error messages  
 `-d, --debug`: turn on debug mode (for developers only)  
 `-aif, --advanced-input-file`: use the advanced grid vectors input file format (origin, repeats & grid vectors) rather than the current one
-                        (number of points along vector & (supercell) real space lattice vectors) (see end of README for details)  
+                        (number of points along vector & real space supercell lattice vectors) (see end of README for details)  
 
 #### grid_vectors_input_file  
 Specifies the vectors & the number of their repeats defining the grid of sampling points placed on the corner of each voxel of the parallelepiped plotting volume, as well as the origin of the parallelepiped plotting volume, this can also be a filepath and/or compressed .bz2 archive to/of the file.  
@@ -118,7 +118,7 @@ Once the converged potential sampling grid density for the (pristine) unit cell 
 
 For the case of example_input.in, it is designed around a 1x1x1 simple cubic diamond system with a lattice constant of 6.74 Bohr and a converged sampling density with 10 potential sampling points along all vectors of the cell.  
 
-The (supercell) real space lattice vectors for a given cell geometry can be found by searching a corresponding AIMPRO output/ PAIM output for: ` unit vectors : real space`
+The real space supercell lattice vectors for a given cell geometry can be found by searching a corresponding AIMPRO output/ PAIM output for: ` unit vectors : real space`
 
 e.g.:  
 
@@ -167,15 +167,15 @@ https://paulbourke.net/dataformats/cube/
 #### [options]  
 `-h, --help`: display help dialogue  
 `-v, --verbose`: turn on verbose output mode, this prints useful status info to screen  
-`-q, --quiet` : silence all all non-error messages  
+`-q, --quiet` : silence all non-error messages  
 `-d, --debug`: turn on debug mode (for developers only)  
 `-pci, --print-convergence-info:` prints a volume averaged (V_unit/bohr^3) value and maximum variation of the electrostatic potential, 
                             useful for convergence testing sampling grid densities (of grid with constant volume) for the potfile_gen input file  
 `-aif, --advanced-input-file`: use the advanced grid vectors input file format (origin, repeats & grid vectors) rather than the current one
-                        (number of points along vector & (supercell) real space lattice vectors) (see end of README for details)  
-`-Ha, --Hartree`: output potential in Hartrees (default is Rydbergs if none provided)  
-`-eV, --electron-volt`: output potential in electron volts (default is Rydbergs if none provided)  
-`-Ry, --Rydberg`: output potential in Rydbergs (default is Rydbergs if none provided)  
+                        (number of points along vector & real space supercell lattice vectors) (see end of README for details)  
+`-Ha, --Hartree`: output potential in Hartrees (default: Rydbergs)  
+`-eV, --electron-volt`: output potential in electron volts (default: Rydbergs)  
+`-Ry, --Rydberg`: output potential in Rydbergs (default: Rydbergs)  
 
 #### AIMPRO_output  
 The AIMRPO standard output file from a potential job, this can also be a filepath and/or compressed .bz2 archive to/of the file.  
